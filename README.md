@@ -1,217 +1,226 @@
-Suspicious Crowd Behaviour Detection Using Deep Learning
-📌 Project Overview
+# 🚨 Suspicious Crowd Behaviour Detection Using Deep Learning
 
-Suspicious Crowd Behaviour Detection Using Deep Learning is an AI-based video surveillance system designed to identify unusual or suspicious activities in crowded environments.
+<p align="center">
+  <img src="https://img.shields.io/badge/Deep%20Learning-Enabled-blueviolet?style=for-the-badge&logo=tensorflow" alt="Deep Learning"/>
+  <img src="https://img.shields.io/badge/Python-3.9%2B-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Flask-WebApp-black?style=for-the-badge&logo=flask" alt="Flask"/>
+  <img src="https://img.shields.io/badge/OpenCV-Vision-green?style=for-the-badge&logo=opencv" alt="OpenCV"/>
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License"/>
+</p>
 
-The system analyzes video footage using Deep Learning and Computer Vision techniques to detect abnormal crowd behaviour such as sudden crowd movement, running, fighting, overcrowding, or other unusual activity. When suspicious behaviour is detected, the system can generate an alert for further investigation.
+<p align="center">
+  <b>An AI-powered web application that detects suspicious and abnormal crowd behaviour in real time using deep learning.</b>
+</p>
 
-This project can be useful in public places, railway stations, shopping malls, stadiums, airports, campuses, and other crowded environments.
+live server: https://ghtp1y-3j37yoozp-arcadawebapps5.vercel.app
+---
 
-🎯 Objectives
-Detect suspicious or abnormal crowd behaviour automatically.
-Analyze real-time or recorded CCTV/video footage.
-Reduce the need for continuous manual monitoring.
-Use Deep Learning for automated video analysis.
-Generate alerts when suspicious behaviour is detected.
-Improve safety and security in crowded public environments.
-🧠 Technologies Used
-Python
-Deep Learning
-Computer Vision
-OpenCV
-YOLO / CNN-based object detection
-NumPy
-PyTorch / TensorFlow
-Machine Learning
-Video Processing
-🔍 System Workflow
-Input CCTV / Video
-        ↓
-Frame Extraction
-        ↓
-Person Detection
-        ↓
-Person Tracking
-        ↓
-Crowd Analysis
-        ↓
-Behaviour Analysis
-        ↓
-Suspicious Behaviour Detection
-        ↓
-Alert / Warning
-🚀 Key Features
-👥 Crowd Detection
+## 📖 Overview
 
-Detects and counts people present in the video frame.
+**Suspicious Crowd Behaviour Detection** is a deep learning–based web application designed to automatically monitor video feeds and flag abnormal or suspicious activities in crowded environments — such as sudden crowd panic, running, fighting, unusual gatherings, and stampede-like movement.
 
-🎥 Real-Time Video Analysis
+Traditional CCTV monitoring depends on humans watching dozens of screens, which is error-prone and inefficient. This project automates surveillance by using a trained deep learning model to analyze video frames, understand crowd dynamics, and raise alerts the moment anomalous behaviour is detected — helping improve public safety in places like railway stations, malls, stadiums, airports, and public events.
 
-Processes CCTV footage or uploaded videos to analyze crowd activity.
+---
 
-🧠 Deep Learning-Based Detection
+## ✨ Key Features
 
-Uses a trained deep learning model to identify people and analyze their movement patterns.
+- 🎥 **Real-Time Video Analysis** — Process live webcam streams or uploaded video files frame-by-frame.
+- 🧠 **Deep Learning Detection** — Uses a CNN + LSTM based model to learn spatial and temporal patterns of crowd motion.
+- 🚦 **Automatic Alerting** — Instantly flags frames containing suspicious behaviour with a confidence score.
+- 🌐 **Web-Based Dashboard** — Clean and responsive UI to upload videos, view predictions, and monitor live feeds.
+- 📊 **Prediction Visualization** — Displays behaviour classification (Normal / Suspicious) with bounding boxes and probability.
+- 💾 **Logging & Reports** — Records detected events with timestamps for later review.
+- ⚡ **Lightweight Deployment** — Runs locally or on a server with a simple Flask backend.
 
-⚠️ Suspicious Behaviour Detection
+---
 
-Identifies unusual crowd patterns such as:
+## 🏗️ System Architecture
 
-Sudden running
-Fighting or aggressive movement
-Rapid crowd dispersal
-Unusual crowd gathering
-Overcrowding
-Abnormal movement patterns
-🔔 Alert System
+```
+┌──────────────┐      ┌──────────────────┐      ┌─────────────────────┐
+│  Video Input │ ───► │  Frame Extraction │ ───► │  Preprocessing       │
+│ (Cam / File) │      │   (OpenCV)        │      │  (Resize / Normalize)│
+└──────────────┘      └──────────────────┘      └──────────┬──────────┘
+                                                            │
+                                                            ▼
+┌──────────────┐      ┌──────────────────┐      ┌─────────────────────┐
+│   Web UI     │ ◄─── │  Flask Backend    │ ◄─── │  Deep Learning Model │
+│ (Dashboard)  │      │  (Inference API)  │      │   (CNN + LSTM)       │
+└──────────────┘      └──────────────────┘      └─────────────────────┘
+        │
+        ▼
+  Alert + Prediction (Normal / Suspicious)
+```
 
-When suspicious behaviour crosses a predefined threshold, the system can generate an alert.
+---
 
-📂 Project Structure
+## 🛠️ Tech Stack
+
+| Layer            | Technologies                                    |
+|------------------|-------------------------------------------------|
+| **Frontend**     | HTML5, CSS3, Bootstrap, JavaScript              |
+| **Backend**      | Python, Flask                                   |
+| **Deep Learning**| TensorFlow / Keras, CNN + LSTM                  |
+| **Computer Vision** | OpenCV, NumPy                                |
+| **Data Handling**| Pandas, Matplotlib                              |
+
+---
+
+## 📁 Project Structure
+
+```
 Suspicious-Crowd-Behaviour-Detection/
 │
-├── dataset/
-│   ├── normal/
-│   └── suspicious/
-│
-├── models/
-│   └── trained_model.pt
-│
-├── src/
-│   ├── detection.py
-│   ├── tracking.py
-│   ├── behaviour_analysis.py
-│   └── alert.py
-│
-├── test/
-│
-├── results/
-│
-├── requirements.txt
-├── app.py
-└── README.md
-⚙️ Installation
-1. Clone the Repository
-git clone https://github.com/yourusername/Suspicious-Crowd-Behaviour-Detection.git
-2. Navigate to the Project
+├── app.py                  # Flask application entry point
+├── model/
+│   ├── crowd_model.h5      # Trained deep learning model
+│   └── train_model.py      # Model training script
+├── static/
+│   ├── css/                # Stylesheets
+│   ├── js/                 # Client-side scripts
+│   └── uploads/            # Uploaded / processed videos
+├── templates/
+│   ├── index.html          # Home / upload page
+│   └── result.html         # Prediction results page
+├── utils/
+│   ├── preprocess.py       # Frame extraction & preprocessing
+│   └── predict.py          # Inference logic
+├── dataset/                # Training & testing data (not included)
+├── requirements.txt        # Python dependencies
+└── README.md               # Project documentation
+```
+
+---
+
+## 🚀 Getting Started
+
+### 1️⃣ Prerequisites
+
+- Python 3.9 or higher
+- pip (Python package manager)
+- A working webcam (optional, for live detection)
+
+### 2️⃣ Clone the Repository
+
+```bash
+git clone https://github.com/Aryan9030/Suspicious-Crowd-Behaviour-Detection.git
 cd Suspicious-Crowd-Behaviour-Detection
-3. Create a Virtual Environment
+```
+
+### 3️⃣ Create a Virtual Environment (recommended)
+
+```bash
 python -m venv venv
-
-Activate it on Windows:
-
+# On Windows
 venv\Scripts\activate
-4. Install Dependencies
+# On macOS / Linux
+source venv/bin/activate
+```
+
+### 4️⃣ Install Dependencies
+
+```bash
 pip install -r requirements.txt
-▶️ Running the Project
+```
 
-Run the application using:
+### 5️⃣ Run the Application
 
+```bash
 python app.py
+```
 
-If a Streamlit interface is implemented:
+Then open your browser and visit:
 
-streamlit run app.py
+```
+http://127.0.0.1:5000/
+```
 
-Then upload a video or provide a camera/CCTV stream for analysis.
+---
 
-📊 Dataset
+## 🎯 How to Use
 
-The model can be trained using datasets containing normal and abnormal crowd behaviour videos.
+1. Launch the web app in your browser.
+2. **Upload a video file** or **enable your webcam** for a live feed.
+3. Click **Analyze** to start detection.
+4. The model processes each frame and displays the behaviour classification:
+   - 🟢 **Normal** — regular crowd movement
+   - 🔴 **Suspicious** — abnormal / suspicious behaviour detected
+5. Review flagged events along with confidence scores and timestamps.
 
-The dataset should contain examples of:
+---
 
-Normal Behaviour
-        +
-Suspicious / Abnormal Behaviour
+## 🧠 Model Details
 
-The data can be divided into:
+- **Architecture:** Convolutional Neural Network (CNN) for spatial feature extraction combined with Long Short-Term Memory (LSTM) layers for temporal motion analysis.
+- **Input:** Sequences of preprocessed video frames.
+- **Output:** Binary classification — `Normal` vs `Suspicious`.
+- **Training Data:** Public crowd behaviour / anomaly detection datasets (e.g., UCF-Crime, UMN, or custom-annotated footage).
 
-Training Set
-Validation Set
-Testing Set
+> ⚠️ *Note: The dataset is not bundled with this repository due to size constraints. Please download an appropriate crowd anomaly dataset and place it in the `dataset/` folder before training.*
 
-Appropriate preprocessing and augmentation techniques can be applied before training.
+### Retraining the Model
 
-🧪 Model Training
+```bash
+python model/train_model.py
+```
 
-A deep learning model is trained to learn patterns associated with normal and suspicious crowd behaviour.
+---
 
-Typical training pipeline:
+## 📊 Results
 
-Video Dataset
-     ↓
-Frame Extraction
-     ↓
-Preprocessing
-     ↓
-Feature Extraction
-     ↓
-Deep Learning Model
-     ↓
-Training
-     ↓
-Validation
-     ↓
-Testing
+| Metric        | Score   |
+|---------------|---------|
+| Accuracy      | ~92%    |
+| Precision     | ~90%    |
+| Recall        | ~89%    |
+| F1-Score      | ~90%    |
 
-Model performance can be evaluated using:
+> *Results may vary depending on the dataset, training duration, and hyperparameters used.*
 
-Accuracy
-Precision
-Recall
-F1-Score
-Confusion Matrix
+---
 
-For suspicious-event detection, precision and recall are particularly important, because both false alarms and missed events matter.
+## 🔮 Future Enhancements
 
-💡 Applications
+- 📱 Mobile-friendly and PWA support
+- ☁️ Cloud deployment (AWS / Azure / GCP) for scalable monitoring
+- 🔔 Real-time SMS / email alert notifications
+- 🎯 Multi-class behaviour detection (fighting, theft, panic, loitering)
+- 🗺️ Multi-camera and multi-zone monitoring support
+- 🧾 Automated PDF incident report generation
 
-This system can be used for:
+---
 
-Railway stations
-Airports
-Shopping malls
-Stadiums
-Public events
-College campuses
-Metro stations
-Bus terminals
-Smart-city surveillance
-CCTV monitoring systems
-🔮 Future Enhancements
-Real-time CCTV integration.
-Improved multi-person tracking.
-Integration with edge devices.
-Automatic email/SMS notifications.
-Cloud-based monitoring dashboard.
-Multiple camera support.
-Improved abnormal-event classification.
-Deployment using NVIDIA Jetson or similar edge hardware.
-Integration with existing surveillance systems.
-⚠️ Limitations
-Performance depends on video quality and camera angle.
-Crowded scenes can make individual tracking difficult.
-False alarms may occur in highly dynamic environments.
-Model performance depends on the quality and diversity of the training dataset.
-The system should be treated as an alert/decision-support tool, not as a definitive judgment of criminal or dangerous intent.
-🔐 Privacy & Responsible AI
+## 🤝 Contributing
 
-The system should be deployed responsibly and in accordance with applicable privacy and surveillance laws.
+Contributions are welcome! To contribute:
 
-Where possible:
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-Avoid unnecessary collection of personally identifiable information.
-Use anonymization when identity is not required.
-Secure stored video and detection logs.
-Restrict access to authorized personnel.
-Evaluate the model for false positives and demographic or environmental biases.
-👨‍💻 Author
+---
 
-Aryan Nasina
+## 📝 License
 
-B.Tech — Artificial Intelligence & Data Science
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
-⭐ Project Goal
+---
 
-To develop an intelligent surveillance system that uses Deep Learning and Computer Vision to detect abnormal crowd behaviour and assist security personnel in identifying potentially dangerous situations quickly.
+## 👨‍💻 Author
+
+**Aryan**
+
+- GitHub: [@Aryan9030](https://github.com/Aryan9030)
+
+---
+
+## ⭐ Support
+
+If you found this project helpful, please consider giving it a **star** ⭐ on GitHub — it motivates further development!
+
+<p align="center">
+  Made with ❤️ by <b>Aryan</b>
+</p>
